@@ -12,15 +12,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
 
-<link
-    rel="stylesheet"
-    href="https://unpkg.com/github-calendar@latest/dist/github-calendar-responsive.css"
-/>
-
-<script
-    src="https://unpkg.com/github-calendar@latest/dist/github-calendar.min.js">
-</script>
-
 <style>
 :root{
   --bg:#ffffff; --bg-soft:#f6f7fb; --surface:#ffffff; --surface-2:#f1f3f9; --border:#e6e8f0;
@@ -227,6 +218,52 @@ section{padding:96px 0;position:relative}
 .p-body .chips{margin-top:auto;padding-top:4px}
 .p-actions{display:flex;gap:10px;flex-wrap:wrap;padding-top:6px}
 
+/* GitHub analytics dashboard */
+.github-card{padding:28px;overflow:hidden}
+.github-card-head{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.github-card-head h3{font-family:var(--head);font-size:1.15rem;letter-spacing:-.02em}
+.github-card-head p{color:var(--muted);font-size:.86rem;margin-top:4px}
+.github-profile-link{display:inline-flex;align-items:center;gap:8px;color:var(--primary);font-weight:600;font-size:.9rem}
+.github-profile-link:hover{text-decoration:underline}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.github-toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:20px}
+.github-year-label{font-size:.86rem;color:var(--muted);font-weight:600}
+.github-year-select{min-width:112px;padding:10px 36px 10px 13px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--text);font:600 .9rem Inter,sans-serif;cursor:pointer}
+.github-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:24px}
+.github-stat{padding:18px 16px;border:1px solid var(--border);border-radius:14px;background:var(--bg-soft);min-width:0}
+.github-stat strong{display:block;font-family:var(--head);font-size:clamp(1.45rem,3vw,2rem);line-height:1.2;letter-spacing:-.04em;color:var(--text);overflow-wrap:anywhere}
+.github-stat span{display:block;margin-top:6px;color:var(--muted);font-size:.78rem;font-weight:600}
+.github-calendar-shell{border:1px solid var(--border);border-radius:14px;padding:18px 16px 14px;background:var(--surface)}
+.github-calendar-title{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:14px}
+.github-calendar-title strong{font-family:var(--head);font-size:.95rem}
+.github-calendar-title span{font-size:.78rem;color:var(--muted)}
+.github-calendar-wrap{width:100%;overflow-x:auto;padding:2px 0 8px}
+.github-calendar-grid{display:flex;gap:4px;min-width:max-content;padding:2px 0 4px}
+.github-week{display:grid;grid-template-rows:repeat(7,12px);gap:4px}
+.github-day{width:12px;height:12px;border-radius:3px;background:var(--surface-2);outline:1px solid rgba(120,130,150,.08);position:relative}
+.github-day[data-level="1"]{background:#9be9a8}.github-day[data-level="2"]{background:#40c463}.github-day[data-level="3"]{background:#30a14e}.github-day[data-level="4"]{background:#216e39}
+[data-theme="dark"] .github-day[data-level="1"]{background:#0e4429}[data-theme="dark"] .github-day[data-level="2"]{background:#006d32}[data-theme="dark"] .github-day[data-level="3"]{background:#26a641}[data-theme="dark"] .github-day[data-level="4"]{background:#39d353}
+.github-months{display:flex;gap:0;min-width:max-content;height:16px;line-height:16px;margin:0 0 8px;color:var(--muted);font-size:.7rem}
+.github-months span{width:16px;flex:none;white-space:nowrap}
+.github-weekdays{position:absolute;left:0;top:28px;display:flex;flex-direction:column;gap:4px;color:var(--muted);font-size:.65rem}
+.github-calendar-inner{container-type:inline-size}
+.github-calendar-wrap,.github-weekdays{--gap:3px;--cell:max(10px,calc((100cqw - 2px - (var(--weeks,53) - 1) * var(--gap)) / var(--weeks,53)))}
+.github-calendar-wrap .github-months{gap:var(--gap)}
+.github-calendar-wrap .github-months span{width:var(--cell)}
+.github-calendar-wrap .github-calendar-grid{gap:var(--gap)}
+.github-calendar-wrap .github-week{grid-template-rows:repeat(7,var(--cell));grid-template-columns:var(--cell);gap:var(--gap)}
+.github-calendar-wrap .github-day{width:var(--cell);height:var(--cell)}
+.github-weekdays{gap:var(--gap)}
+.github-weekdays span{height:var(--cell);line-height:var(--cell)}
+.github-calendar-inner{position:relative;padding-left:24px}
+.github-legend{display:flex;align-items:center;gap:5px;color:var(--muted);font-size:.72rem}
+.github-legend i{display:block;width:10px;height:10px;border-radius:3px;background:var(--surface-2)}
+.github-legend i:nth-of-type(2){background:#9be9a8}.github-legend i:nth-of-type(3){background:#40c463}.github-legend i:nth-of-type(4){background:#30a14e}.github-legend i:nth-of-type(5){background:#216e39}
+.github-note{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:16px;color:var(--muted);font-size:.78rem}
+.github-error{padding:22px;text-align:center;color:var(--muted);font-size:.9rem}
+@media(max-width:760px){.github-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.github-card{padding:18px}.github-card-head{align-items:flex-start}.github-profile-link{font-size:.84rem}.github-calendar-shell{padding:14px 10px}.github-stat{padding:15px 13px}}
+
 /* achievements */
 .award{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;padding:26px;margin-bottom:24px}
 .award>*{min-width:0}
@@ -374,6 +411,7 @@ footer{border-top:1px solid var(--border);padding:56px 0 32px;margin-top:40px;ba
       <li><a href="#about">About</a></li>
       <li><a href="#skills">Skills</a></li>
       <li><a href="#projects">Projects</a></li>
+      <li><a href="#github-activity">GitHub</a></li>
       <li><a href="#achievements">Achievements</a></li>
       <li><a href="#education">Education</a></li>
       <li><a href="#certificates">Certificates</a></li>
@@ -522,6 +560,64 @@ footer{border-top:1px solid var(--border);padding:56px 0 32px;margin-top:40px;ba
   <div class="container">
     <div class="sec-head reveal"><span class="label">Projects</span><h2>Solutions I've built</h2><p>Real products with live demos and open code, from distributed backends to AI assistants.</p></div>
     <div class="project-grid" id="projectGrid"></div>
+  </div>
+</section>
+
+<!-- GITHUB ACTIVITY -->
+<section id="github-activity" style="background:var(--bg-soft)">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="label">Open Source &amp; Consistency</span>
+      <h2>My <span class="grad-text">GitHub Activity</span></h2>
+      <p>A look at my coding contributions and activity throughout the year.</p>
+    </div>
+
+    <div class="card github-card reveal">
+      <div class="github-card-head">
+        <div>
+          <h3>Contribution activity</h3>
+          <p>Daily contributions from my GitHub profile.</p>
+        </div>
+        <a class="github-profile-link"
+           href="https://github.com/abul-hasan-farrukh"
+           target="_blank"
+           rel="noopener noreferrer">
+          View GitHub Profile ↗
+        </a>
+      </div>
+
+      <div class="github-toolbar">
+        <span class="github-year-label">Explore contributions by year</span>
+        <label for="githubYear" class="sr-only">Select contribution year</label>
+        <select id="githubYear" class="github-year-select" aria-label="Select contribution year" disabled>
+          <option>Loading...</option>
+        </select>
+      </div>
+
+      <div class="github-stats" aria-live="polite">
+        <div class="github-stat"><strong id="githubTotal">—</strong><span>Total contributions</span></div>
+        <div class="github-stat"><strong id="githubCurrentStreak">—</strong><span id="githubCurrentLabel">Current streak</span></div>
+        <div class="github-stat"><strong id="githubLongestStreak">—</strong><span>Longest streak</span></div>
+        <div class="github-stat"><strong id="githubActiveDays">—</strong><span>Active days</span></div>
+      </div>
+
+      <div class="github-calendar-shell">
+        <div class="github-calendar-title">
+          <strong id="githubCalendarHeading">Contribution calendar</strong>
+          <span id="githubCalendarSubheading">Daily activity</span>
+        </div>
+        <div class="github-calendar-inner">
+          <div class="github-weekdays" aria-hidden="true"><span>Mon</span><span></span><span>Wed</span><span></span><span>Fri</span><span></span><span></span></div>
+          <div class="github-calendar-wrap" id="githubCalendarWrap" aria-live="polite">
+            <div class="github-error">Loading GitHub contribution history...</div>
+          </div>
+        </div>
+        <div class="github-note">
+          <span>Each square represents one day. Hover or tap a day to see its contribution count.</span>
+          <div class="github-legend" aria-label="Less to more contributions"><span>Less</span><i></i><i></i><i></i><i></i><i></i><span>More</span></div>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -762,6 +858,129 @@ $$(".scan").forEach(b=>b.addEventListener("click",()=>openLB(b.dataset.src,b.dat
 /* marquee */
 const marqueeItems = ["Java","Spring Boot","Microservices","Kafka","React","Docker","PostgreSQL","Redis","REST APIs","Gemini API","n8n","Hibernate"];
 $("#marqueeTrack").innerHTML = [...marqueeItems,...marqueeItems].map(t=>`<span>${t}</span>`).join("");
+
+/* ================= GitHub yearly analytics dashboard ================= */
+(async function initGitHubDashboard(){
+  const username = "abul-hasan-farrukh";
+  const endpoint = `https://github-contributions-api.jogruber.de/v4/${username}`;
+  const yearSelect = $("#githubYear");
+  const calendarWrap = $("#githubCalendarWrap");
+  const numberFormat = new Intl.NumberFormat();
+  let contributionData = null;
+
+  const showError = (message) => {
+    calendarWrap.innerHTML = `<div class="github-error">${message} <a href="https://github.com/${username}" target="_blank" rel="noopener noreferrer">View GitHub profile ↗</a></div>`;
+  };
+
+  const dateKey = (date) => `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,"0")}-${String(date.getDate()).padStart(2,"0")}`;
+  const dateFromKey = (key) => new Date(`${key}T12:00:00`);
+
+  function getStreaks(days, year){
+    const sorted = [...days].sort((a,b)=>a.date.localeCompare(b.date));
+    let longest = 0, run = 0, previous = null;
+    const active = new Set(sorted.filter(d=>d.count>0).map(d=>d.date));
+    sorted.forEach(day=>{
+      const current = dateFromKey(day.date);
+      const expected = previous ? new Date(previous.getTime()+86400000) : null;
+      run = day.count>0 ? (previous && dateKey(expected)===day.date ? run+1 : 1) : 0;
+      longest = Math.max(longest,run);
+      previous = current;
+    });
+
+    const today = new Date();
+    const todayKey = dateKey(today);
+    const yesterday = new Date(today.getTime()-86400000);
+    let cursor = todayKey;
+    if (!active.has(cursor)) cursor = dateKey(yesterday);
+    let currentStreak = 0;
+    while(active.has(cursor)){
+      currentStreak++;
+      const d = dateFromKey(cursor);
+      d.setDate(d.getDate()-1);
+      cursor = dateKey(d);
+    }
+    // For a completed past year, show the streak that reached the end of that year.
+    if (Number(year) < today.getFullYear()) {
+      currentStreak = 0;
+      const lastDay = new Date(Number(year),11,31);
+      let key = dateKey(lastDay);
+      while(active.has(key)){
+        currentStreak++;
+        lastDay.setDate(lastDay.getDate()-1);
+        key = dateKey(lastDay);
+      }
+    }
+    return {longest,current:currentStreak};
+  }
+
+  function renderYear(year){
+    const days = contributionData.contributions.filter(day=>day.date.startsWith(`${year}-`));
+    const total = Number(contributionData.total?.[year] ?? days.reduce((sum,d)=>sum+d.count,0));
+    const activeDays = days.filter(d=>d.count>0).length;
+    const streaks = getStreaks(days,year);
+    $("#githubTotal").textContent = numberFormat.format(total);
+    $("#githubCurrentStreak").textContent = `${streaks.current} ${streaks.current===1?"day":"days"}`;
+    $("#githubCurrentLabel").textContent = Number(year)<new Date().getFullYear() ? "Streak at year end" : "Current streak";
+    $("#githubLongestStreak").textContent = `${streaks.longest} ${streaks.longest===1?"day":"days"}`;
+    $("#githubActiveDays").textContent = numberFormat.format(activeDays);
+    $("#githubCalendarHeading").textContent = `${year} contribution calendar`;
+    $("#githubCalendarSubheading").textContent = `${numberFormat.format(total)} contributions`;
+
+    const dayMap = new Map(days.map(d=>[d.date,d]));
+    const first = new Date(Number(year),0,1);
+    const last = new Date(Number(year),11,31);
+    const start = new Date(first);
+    start.setDate(start.getDate()-((start.getDay()+6)%7)); // Monday-based calendar
+    const weeks = [];
+    let week = [];
+    for(let cursor=new Date(start); cursor<=last || week.length; cursor.setDate(cursor.getDate()+1)){
+      const key=dateKey(cursor);
+      const inYear=cursor.getFullYear()===Number(year);
+      const item=inYear ? (dayMap.get(key)||{date:key,count:0,level:0}) : null;
+      week.push(item);
+      if(week.length===7){weeks.push(week);week=[];if(cursor>=last)break;}
+    }
+
+    const months=[];
+    let lastMonth=-1;
+    weeks.forEach((w,index)=>{
+      const firstInYear=w.find(d=>d && d.date.startsWith(`${year}-`));
+      if(firstInYear){const month=Number(firstInYear.date.slice(5,7))-1;if(month!==lastMonth){months.push({index,label:new Date(Number(year),month,1).toLocaleString("en",{month:"short"})});lastMonth=month;}}
+    });
+    const monthWidth=16;
+    const monthHtml=Array.from({length:weeks.length},(_,i)=>{
+      const month=months.find(m=>m.index===i);
+      return `<span>${month?month.label:""}</span>`;
+    }).join("");
+    const weeksHtml=weeks.map(w=>`<div class="github-week">${w.map(d=>{
+      if(!d)return '<span class="github-day" style="visibility:hidden"></span>';
+      const safeCount=numberFormat.format(d.count);
+      return `<span class="github-day" data-level="${Math.max(0,Math.min(4,d.level||0))}" title="${safeCount} contribution${d.count===1?"":"s"} on ${d.date}" aria-label="${safeCount} contributions on ${d.date}"></span>`;
+    }).join("")}</div>`).join("");
+    $(".github-calendar-inner").style.setProperty("--weeks",weeks.length);
+    calendarWrap.innerHTML=`<div class="github-months">${monthHtml}</div><div class="github-calendar-grid">${weeksHtml}</div>`;
+  }
+
+  try{
+    // Fetch on every page load so that an old saved copy is never shown.
+    const response=await fetch(`${endpoint}?y=all`,{cache:"no-store"});
+    if(!response.ok)throw new Error(`GitHub data request failed (${response.status})`);
+    contributionData=await response.json();
+    if(!contributionData || !Array.isArray(contributionData.contributions) || !contributionData.total)throw new Error("Unexpected contribution data format");
+    const years=Object.keys(contributionData.total).filter(y=>/^\d{4}$/.test(y)).sort((a,b)=>Number(b)-Number(a));
+    if(!years.length)throw new Error("No yearly contribution history was returned.");
+    yearSelect.innerHTML=years.map(y=>`<option value="${y}">${y}</option>`).join("");
+    yearSelect.disabled=false;
+    const preferredYear=years.includes(String(new Date().getFullYear()))?String(new Date().getFullYear()):years[0];
+    yearSelect.value=preferredYear;
+    renderYear(preferredYear);
+    yearSelect.addEventListener("change",()=>renderYear(yearSelect.value));
+  }catch(error){
+    console.error("GitHub analytics could not be loaded:",error);
+    showError("GitHub contribution statistics are temporarily unavailable.");
+    yearSelect.innerHTML='<option>Unavailable</option>';
+  }
+})();
 
 /* ================= rotating role ================= */
 (function(){
